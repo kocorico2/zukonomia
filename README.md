@@ -1,5 +1,9 @@
 # 교육요약 영구 페이지(`s.html`) 호스팅 안내
 
+> **현재 배포 상태(2026-09-15)**: 이 폴더 = git 저장소 `kocorico2/zukonomia`(GitHub Pages, main / root).
+> 공개 주소 **`https://kocorico2.github.io/zukonomia/s.html`** — 게임 양 버전 `EDU_SHARE_DEFAULT`에 등록 완료.
+> `s.html`을 고친 뒤 재배포: 이 폴더에서 `git add s.html && git commit -m "update" && git push` (1~2분 후 반영).
+
 게임 종료 화면의 **📲 공유 / 폰에 저장** 버튼과 **QR**은 이 폴더의 `s.html`이 인터넷에 올라가 있어야 "영구 링크"가 됩니다. `s.html`은 외부 파일·서버·DB 없이 **URL 파라미터만으로** 요약을 그리므로, 정적 호스팅 어디든 올리면 끝입니다. 게임 PC·리모컨 서버를 꺼도 링크는 계속 살아 있습니다.
 
 ## 1. GitHub Pages에 올리기 (무료, 5분)
@@ -13,8 +17,8 @@
 > Netlify Drop / Cloudflare Pages / 카페24 등 어떤 정적 호스팅도 동일. `s.html` 한 파일만 올리면 됩니다.
 
 ## 2. 게임에 주소 등록 (둘 중 하나)
-- **A. 코드에 고정(배포용)**: `economy_class_arcade.html`·`economy_class_arcade_simple.html` 끝부분 교육요약 스크립트의
-  `const EDU_SHARE_DEFAULT='';` → `const EDU_SHARE_DEFAULT='https://<계정>.github.io/zukonomia/s.html';`
+- **A. 코드에 고정(배포용, 현재 적용됨)**: `economy_class_arcade.html`·`economy_class_arcade_simple.html` 끝부분 교육요약 스크립트의
+  `const EDU_SHARE_DEFAULT='https://kocorico2.github.io/zukonomia/s.html';` — 주소가 바뀌면 이 한 줄(양 파일)만 수정.
 - **B. 해당 PC에서만(즉시)**: 게임 화면에서 F12 → Console에
   `localStorage.setItem('edu_share_base','https://<계정>.github.io/zukonomia/s.html')` 입력 후 새로고침.
   (B가 A보다 우선. 지우려면 `localStorage.removeItem('edu_share_base')`)
