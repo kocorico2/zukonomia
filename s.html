@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주코노미아 · 오늘의 경제 배움</title>
+<meta name="description" content="주코노미아(Zoo Money) 보드게임 종료 후 배운 경제 개념 요약 — 교육용 자료">
+<style>
+:root{--bg:#f6efe0;--card:#fffdf7;--ink:#2b1d0e;--mute:#7a6248;--gold:#c9a24a;--dgold:#8a6314;--line:#e6d8b8;--blue:#3a5bd0;--green:#2e7d5b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:18px 14px 40px}
+.card{background:var(--card);border:2px solid var(--gold);border-radius:16px;box-shadow:0 6px 20px rgba(60,40,10,.12);overflow:hidden}
+.head{padding:18px 18px 12px;border-bottom:1px dashed var(--line);text-align:center}
+.h1{font-size:22px;font-weight:900;letter-spacing:-.3px}
+.sub{font-size:12.5px;color:var(--mute);margin-top:4px}
+.badge{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;background:#fff1c9;border:1px solid var(--gold);color:var(--dgold);font-weight:800;font-size:12px}
+.list{padding:6px 14px 4px}
+.row{display:flex;gap:10px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.no{flex:0 0 22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;font-weight:900;font-size:12px;display:grid;place-items:center;margin-top:2px}
+.ic{flex:0 0 auto;font-size:24px;line-height:1;margin-top:-1px}
+.body{flex:1;min-width:0}
+.tt{font-weight:900;font-size:15.5px}
+.dom{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;color:var(--dgold);background:#fff4d6;border-radius:6px;padding:1px 6px;vertical-align:middle}
+.dc{font-size:13px;color:#3d2b16;margin-top:4px;word-break:keep-all}
+.kw{margin-top:7px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;font-size:11.5px}
+.kwl{font-weight:800;color:var(--dgold);white-space:nowrap}
+.kc{display:inline-block;padding:3px 9px;border:1px solid var(--gold);border-radius:999px;background:#fff8e6;color:#5a3a06;text-decoration:none;font-weight:700;white-space:nowrap}
+.kc:active,.kc:hover{background:#ffe9b3}
+.ksg{margin-left:auto;display:inline-flex;gap:8px;white-space:nowrap}
+.ks{color:var(--blue);text-decoration:underline;font-size:11px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 14px 6px}
+.b{appearance:none;border:none;border-radius:10px;padding:11px 16px;font-size:14px;font-weight:800;cursor:pointer;color:#fff;background:var(--green);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.b.print{background:#4a5568}
+.foot{padding:10px 14px 16px;text-align:center;font-size:11px;color:var(--mute)}
+.tip{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#fff8e6;border:1px dashed var(--gold);font-size:12px;color:#5a3a06}
+.empty{padding:36px 18px;text-align:center;color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b1d0e;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+@media print{body{background:#fff}.wrap{padding:0;max-width:none}.card{border:1px solid #333;box-shadow:none}.btns,.tip,.ksg{display:none}.kc{border:none;background:none;padding:0 4px 0 0}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card" id="card"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const LIB={"save":{"e":"🐷","dom":"저축","t":"저축과 복리","k":"조금씩 꾸준히 모으면 이자에 또 이자가 붙어 눈덩이처럼 커져요. 저축 먼저, 소비는 나중!","f":"복리는 원금이 아니라 누적 잔액에 수익률이 곱해져 시간의 함수로 기하급수 성장합니다(72법칙: 72÷수익률 ≈ 원금 2배 소요 연수). 관건은 수익률의 높낮이보다 “얼마나 오래, 중단 없이” 유지하느냐이며, 소득에서 저축을 먼저 자동 분리하는 구조(pay yourself first)가 실행 실패율을 낮춥니다.","kw":["72의 법칙 복리","복리의 마법 저축","적금 예금 이자 계산","비상예비자금 3개월"],"kk":["복리 뜻 어린이","저축 이자 쉽게 설명","용돈 저축 습관"]},"inflation":{"e":"📉","dom":"저축","t":"인플레이션과 구매력","k":"물가가 오르면 같은 돈으로 살 수 있는 게 줄어요. 현금만 쥐고 있으면 손해예요.","f":"인플레이션은 명목가치가 아니라 구매력을 잠식하므로 판단 기준은 실질수익률(명목 − 물가)이어야 합니다. 물가 3% 환경에서 이자 0의 현금은 매년 실질 −3%, 72법칙상 약 24년이면 구매력이 절반으로 떨어집니다.","kw":["인플레이션 구매력","실질금리 명목금리","물가상승률 화폐가치","현금 가치 하락 이유"],"kk":["인플레이션 어린이 설명","물가가 오르면 어떻게 될까","돈의 가치"]},"consume":{"e":"🛒","dom":"소비","t":"합리적 소비와 저축률","k":"“꼭 필요한 것”과 “갖고 싶은 것”을 구분하고, 사기 전에 한 번 더 생각해요.","f":"소비 통제의 본질은 절약이 아니라 필요(need)와 욕구(want)의 분리입니다. 은퇴 시점을 가장 강하게 좌우하는 변수는 수익률이 아니라 저축률이며, 지출 1%p 절감이 곧 저축률 1%p 상승으로 복리 엔진의 원료가 됩니다.","kw":["저축률 높이기","50 30 20 예산법","충동구매 심리","선저축 후지출"],"kk":["용돈 관리 어린이","필요와 욕구 구분","충동구매 줄이기"]},"invest":{"e":"📈","dom":"투자","t":"위험과 수익의 교환","k":"투자는 돈이 늘 수도, 줄 수도 있어요. 크게 벌 기회엔 위험도 함께 와요.","f":"기대수익과 위험은 분리되지 않습니다 — 높은 수익엔 높은 변동성이 구조적으로 내재합니다. 개별 위험은 분산으로, 타이밍 위험은 정액적립(DCA)으로, 심리 위험은 규칙화로 관리하며, “단기·안전·고수익”을 약속하는 상품은 성립하지 않는다고 봐야 합니다.","kw":["위험과 수익 관계","기대수익 변동성","주식투자 기초","장기투자 원칙"],"kk":["투자 뜻 어린이","주식이 뭐예요","위험과 수익"]},"diversify":{"e":"🧺","dom":"투자","t":"분산과 상관관계","k":"한 바구니에 담지 말고 여러 곳에 나눠 담으면 하나가 무너져도 버텨요.","f":"분산 효과는 자산 개수가 아니라 상관관계에서 나옵니다. 서로 다르게 움직이는 자산을 섞으면 개별 변동이 상쇄되어 포트폴리오 전체 위험이 각 자산 위험의 가중평균보다 낮아지며, 정기 리밸런싱이 “오른 것 덜기·내린 것 담기”를 규율화합니다.","kw":["분산투자 상관관계","포트폴리오 자산배분","달걀 한 바구니 투자","리밸런싱 방법"],"kk":["분산투자 어린이","달걀 한 바구니 이야기","골고루 투자"]},"crypto":{"e":"🪙","dom":"투자","t":"초고변동성 자산","k":"코인처럼 크게 오르내리는 투자는 특히 조심해야 해요.","f":"변동성이 극단적인 자산은 기대수익의 산술평균이 높아도 큰 낙폭이 복리를 훼손해 실제(기하평균) 수익을 갉아먹습니다 — “존버”가 회복을 보장하지 않습니다. 감당 가능한 소액 한도와 사전에 정한 리밸런싱 규칙 안에서만 노출하는 것이 원칙입니다.","kw":["암호화폐 변동성 위험","비트코인 반감기","코인 투자 주의점","투기와 투자 차이"],"kk":["비트코인 어린이 설명","코인 위험","투자와 도박 차이"]},"realty":{"e":"🏢","dom":"부동산","t":"부동산·레버리지·임대수익률","k":"집이나 가게를 빌려주면 다달이 임대료(자산소득)가 들어와요.","f":"부동산 수익은 시세차익과 임대수익(Cap Rate = 순임대료 ÷ 매입가)으로 나뉘고, 대부분 레버리지를 동반해 금리에 민감합니다. 금리 상승기엔 이자가 임대수입을 상회할 수 있으며, 취득·보유·양도 세금과 낮은 유동성까지 총비용으로 판단해야 합니다.","kw":["부동산 임대수익률 계산","레버리지 투자 원리","LTV DSR 뜻","부동산 사이클"],"kk":["부동산 뜻 어린이","집을 사는 방법","월세 전세 차이"]},"income":{"e":"💼","dom":"소득","t":"근로소득에서 자산소득으로","k":"일해서 버는 돈 말고도, 저축·투자가 벌어주는 돈(자산소득)이 있어요.","f":"재무설계의 방향은 “시간을 파는” 근로소득에서 “자산이 버는” 자산소득(이자·배당·임대)으로의 무게 이동입니다. 근로소득 의존도가 낮아질수록 실직·질병 같은 소득 충격에 대한 회복탄력성이 커집니다.","kw":["근로소득 자산소득","패시브 인컴 만들기","현금흐름 파이프라인","소득 다각화"],"kk":["월급과 용돈 차이","돈이 돈을 번다","일해서 버는 돈"]},"risk":{"e":"🛡️","dom":"리스크","t":"리스크 관리와 보험","k":"예상 못한 일(사고·날씨)에 대비해 비상금을 미리 모아둬요.","f":"위험은 제거 대상이 아니라 관리 대상입니다 — 회피·경감·전가·보유의 4분법으로 다룹니다. 보험은 “낮은 확률 × 큰 피해”를 전가하는 방패이지 수익 수단이 아니며, 감당 가능한 소액 위험까지 보험화하는 과보험은 순수 비용입니다.","kw":["리스크 관리 원칙","보험의 원리 대수의 법칙","비상금 준비","보장성 보험 저축성 보험"],"kk":["보험이 뭐예요 어린이","위험에 대비하기","비상금 뜻"]},"debt":{"e":"⚖️","dom":"리스크","t":"부채·레버리지·상환능력","k":"돈을 빌리면 나중에 이자까지 더 갚아야 해요. 갚을 수 있는 만큼만!","f":"부채는 수익률을 키우는 지렛대이자 손실도 키우는 위험이며, 핵심 지표는 LTV(담보 대비 대출)와 DSR(소득 대비 원리금 부담)입니다. 금리가 2~3%p 오르는 시나리오에서도 상환이 가능한지로 안전 여부를 판단해야 합니다.","kw":["부채 상환능력 DSR","레버리지의 양날","좋은 빚 나쁜 빚","대출 이자 계산"],"kk":["빚 뜻 어린이","돈을 빌리면 생기는 일","이자 뜻"]},"market":{"e":"🌍","dom":"시장","t":"거시환경과 외부충격","k":"호황·불황처럼 나 혼자가 아니라 모두에게 영향을 주는 큰 흐름이 있어요.","f":"개별 자산 가격은 경기·물가·유가 같은 거시 변수의 파급을 받습니다. 특히 에너지·원자재를 수입에 의존하는 경제는 유가 상승이 교역조건 악화 → 기업 원가·물가 상승으로 전이되며, 방어적 자산·현금(안전지대)은 이 충격을 부분적으로 완화합니다.","kw":["거시경제 지표 읽기","경기순환 호황 불황","환율 수출 수입 영향","공급망과 물가"],"kk":["경제 뉴스 어린이","호황 불황 뜻","환율이 뭐예요"]},"rate":{"e":"💹","dom":"시장","t":"금리 — 돈의 가격이자 할인율","k":"금리(돈의 사용료)가 바뀌면 예금·주식·부동산 값이 함께 출렁여요.","f":"금리는 돈의 가격이자 모든 자산의 할인율입니다. 인상 시 예금 매력↑·대출 부담↑, 미래이익의 현재가치 하락으로 주식·부동산엔 역풍이 되고, 채권 가격은 금리와 역행합니다(듀레이션이 길수록 민감) — 하나의 변수가 전 자산으로 연쇄 전이됩니다.","kw":["기준금리 인상 영향","금리와 주식 채권","할인율 현재가치","금리와 부동산"],"kk":["금리 뜻 어린이","은행 이자율","금리가 오르면"]},"patience":{"e":"⏳","dom":"목표","t":"장기·규칙·행동편향","k":"느려도 끝까지! 시간이 복리를 키워줘요.","f":"장기투자의 힘은 복리의 시간축 확보와 손실회피·군중추종 같은 행동 편향의 차단에서 나옵니다. “장기 보유 = 방치”가 아니라, 사전에 정한 배분·리밸런싱 규칙을 기계적으로 지키는 규율이 장기 성과의 대부분을 설명합니다.","kw":["행동경제학 투자심리","손실회피 편향","장기투자 복리 효과","투자 규칙 자동화"],"kk":["마시멜로 실험 참을성","꾸준히 하는 힘","투자 심리 어린이"]},"fire":{"e":"🔥","dom":"목표","t":"경제적 자유(FIRE)","k":"돈을 잘 모으고 불려서 자유를 얻는 게 최종 목표예요!","f":"경제적 자유(FIRE)는 자산소득이 생활비를 감당하는 상태로, 4%룰상 필요자산 ≈ 연지출 × 25가 대략의 기준입니다. 단순 “많이 모으기”가 아니라 총자산·수익형 자산 비율·자산 종류의 균형이 열쇠이며, 도달 시점은 저축률이 가장 강하게 좌우합니다.","kw":["FIRE 경제적 자유","4% 룰 은퇴자산","파이어족 계산","자산소득으로 생활비"],"kk":["경제적 자유 뜻","FIRE 어린이 설명","돈 걱정 없는 삶"]}};
+const q=new URLSearchParams(location.search);
+const KID=q.get('v')==='k';
+/* c= 은 압축 코드(1글자 연속, 게임이 생성) 또는 전체 id(쉼표) 둘 다 허용 */
+const CODE={s:'save',i:'inflation',c:'consume',v:'invest',d:'diversify',y:'crypto',r:'realty',n:'income',k:'risk',b:'debt',m:'market',t:'rate',p:'patience',f:'fire'};
+const cRaw=(q.get('c')||'').trim();
+const ids=(function(){ const out=[]; const push=id=>{ if(LIB[id]&&!out.includes(id)) out.push(id); };
+  if(cRaw.includes(',')||LIB[cRaw]) cRaw.split(',').forEach(s=>push(s.trim())); else cRaw.split('').forEach(ch=>push(CODE[ch]));
+  return out; })();
+const dRaw=q.get('d')||''; const dTxt=/^\d{6}$/.test(dRaw)?('20'+dRaw.slice(0,2)+'.'+dRaw.slice(2,4)+'.'+dRaw.slice(4,6)):(/^\d{8}$/.test(dRaw)?(dRaw.slice(0,4)+'.'+dRaw.slice(4,6)+'.'+dRaw.slice(6,8)):'');
+const fire=q.get('f')==='1';
+const enc=encodeURIComponent;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200);}
+function shareText(){
+  let t='🎓 주코노미아 · 오늘의 경제 배움'+(dTxt?' ('+dTxt+')':'')+'\n';
+  ids.forEach((id,i)=>{const L=LIB[id];const ks=(KID?(L.kk.length?L.kk:L.kw):L.kw)||[];
+    t+='\n'+(i+1)+'. '+L.t+(ks.length?('\n   🔎 '+ks.slice(0,2).join(' · ')+'\n   ▶ https://www.youtube.com/results?search_query='+enc(ks[0])):'');});
+  t+='\n\n📌 언제든 다시 보기: '+location.href+'\n— 교육용 자료';
+  return t;
+}
+function share(){
+  const t=shareText();
+  if(navigator.share){navigator.share({title:'주코노미아 오늘의 경제 배움',text:t,url:location.href}).catch(()=>{});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast('복사됐어요 — 메모·카카오톡에 붙여넣기')).catch(()=>prompt('아래 내용을 복사하세요',t));}
+  else prompt('아래 내용을 복사하세요',t);
+}
+function render(){
+  const el=document.getElementById('card');
+  if(!ids.length){el.innerHTML='<div class="head"><div class="h1">🎓 오늘의 경제 배움</div><div class="sub">주코노미아 · Zoo Money</div></div><div class="empty">요약 정보가 없어요.<br>게임 종료 화면의 QR 코드나 링크로 다시 열어 주세요.</div><div class="foot">주코노미아 · Zoo Money — 교육용 자료</div>';return;}
+  const rows=ids.map((id,i)=>{const L=LIB[id];const txt=KID?L.k:L.f;const ks=(KID?(L.kk.length?L.kk:L.kw):L.kw)||[];
+    const kw=ks.length?'<div class="kw"><span class="kwl">🔎 더 배우기</span>'+ks.map(k=>'<a class="kc" href="https://www.youtube.com/results?search_query='+enc(k)+'" target="_blank" rel="noopener">▶ '+esc(k)+'</a>').join('')+'<span class="ksg"><a class="ks" href="https://search.naver.com/search.naver?query='+enc(ks[0])+'" target="_blank" rel="noopener">네이버</a><a class="ks" href="https://www.google.com/search?q='+enc(ks[0])+'" target="_blank" rel="noopener">구글</a></span></div>':'';
+    return '<div class="row"><div class="no">'+(i+1)+'</div><div class="ic">'+L.e+'</div><div class="body"><div class="tt">'+esc(L.t)+'<span class="dom">'+esc(L.dom)+'</span></div><div class="dc">'+esc(txt)+'</div>'+kw+'</div></div>';}).join('');
+  el.innerHTML='<div class="head"><div class="h1">🎓 오늘의 경제 배움</div><div class="sub">주코노미아 · Zoo Money'+(dTxt?' · '+dTxt:'')+' · '+(KID?'이번 게임에서 이런 걸 배웠어요!':'핵심 경제 개념 '+ids.length+'가지 · 전문가 해설')+'</div>'+(fire?'<div class="badge">🔥 경제적 자유(FIRE) 달성!</div>':'')+'</div>'
+    +'<div class="list">'+rows+'</div>'
+    +'<div class="btns"><button class="b" onclick="share()">📲 공유 / 저장</button><button class="b print" onclick="window.print()">🖨 인쇄 / PDF</button></div>'
+    +'<div class="tip">💡 이 페이지를 <b>북마크</b>하거나 홈 화면에 추가하면 언제든 다시 볼 수 있어요. 키워드를 누르면 유튜브에서 바로 검색됩니다.</div>'
+    +'<div class="foot">주코노미아 · Zoo Money — 교육용 자료 · 투자 조언이 아닙니다</div>';
+}
+render();
+</script>
+</body>
+</html>
